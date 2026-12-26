@@ -25,6 +25,7 @@ export const SHEETS = [
       ['openalex', 'https://openalex.org/A5042974806', 'https://openalex.org/A5042974806'],
       ['linkedin', 'https://www.linkedin.com/in/farid-errouh-phd-617319160', 'https://www.linkedin.com/in/farid-errouh-phd-617319160'],
       ['scopus', 'https://www.scopus.com/authid/detail.uri?authorId=59196751000', 'https://www.scopus.com/authid/detail.uri?authorId=59196751000'],
+      ['message_partage', 'I’m happy to share my research portfolio in plant physiology, biotechnology and microbiology: publications, field trials, and work with industry and farmers.', 'Je suis heureux de partager mon portfolio de chercheur en physiologie végétale, biotechnologie et microbiologie : mes publications, mes essais au champ et mes projets avec l’industrie et les agriculteurs.'],
       ['source_citations', 'OpenAlex, December 2026', 'OpenAlex, décembre 2026'],
     ],
   },

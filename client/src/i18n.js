@@ -29,7 +29,7 @@ const en = {
   none: 'No publication matches. Clear the filters to see everything.', clear: 'Clear filters', open: 'Open the publication',
   pathTitle: 'From Amizmiz to Sonora, and back to Marrakesh', study: 'Studies', field: 'Field', work: 'Position', now: 'today', prev: 'Previous step', next: 'Next step', months: (n) => `${n} months`,
   talksTitle: 'Conferences', extrasTitle: 'Beyond the lab',
-  contactTitle: 'Working on drought, soils or crops?', contactText: 'I am happy to talk about a trial, a dataset or a joint project.', whatsapp: 'Chat on WhatsApp', copy: 'Copy the address', copied: 'Address copied', copyFail: 'Select the address to copy it',
+  contactTitle: 'Working on drought, soils or crops?', contactText: 'I am happy to talk about a trial, a dataset or a joint project.', whatsapp: 'Chat on WhatsApp', shareTitle: 'Share this portfolio', shareCopy: 'Copy the message', shareCopied: 'Message copied', shareFail: 'Select the message to copy it', copy: 'Copy the address', copied: 'Address copied', copyFail: 'Select the address to copy it',
   loading: 'Loading', failed: 'The content could not be loaded. Check that the server is running, then reload the page.', reload: 'Reload',
 };
 
@@ -62,7 +62,7 @@ const fr = {
   none: 'Aucune publication ne correspond. Effacez les filtres pour tout revoir.', clear: 'Effacer les filtres', open: 'Ouvrir la publication',
   pathTitle: 'D’Amizmiz à Sonora, et retour à Marrakech', study: 'Études', field: 'Terrain', work: 'Poste', now: 'aujourd’hui', prev: 'Étape précédente', next: 'Étape suivante', months: (n) => `${n} mois`,
   talksTitle: 'Congrès', extrasTitle: 'En dehors du labo',
-  contactTitle: 'Vous travaillez sur la sécheresse, les sols ou les cultures ?', contactText: 'Je parle volontiers d’un essai, d’un jeu de données ou d’un projet commun.', whatsapp: 'Écrire sur WhatsApp', copy: 'Copier l’adresse', copied: 'Adresse copiée', copyFail: 'Sélectionnez l’adresse pour la copier',
+  contactTitle: 'Vous travaillez sur la sécheresse, les sols ou les cultures ?', contactText: 'Je parle volontiers d’un essai, d’un jeu de données ou d’un projet commun.', whatsapp: 'Écrire sur WhatsApp', shareTitle: 'Partager ce portfolio', shareCopy: 'Copier le message', shareCopied: 'Message copié', shareFail: 'Sélectionnez le message pour le copier', copy: 'Copier l’adresse', copied: 'Adresse copiée', copyFail: 'Sélectionnez l’adresse pour la copier',
   loading: 'Chargement', failed: 'Le contenu n’a pas pu être chargé. Vérifiez que le serveur est lancé, puis rechargez la page.', reload: 'Recharger',
 };
 

@@ -62,7 +62,7 @@ function shape(raw) {
     about: t('a_propos'), thesis: t('these'), city: t('ville'), email: t('email').en, phone: t('telephone').en,
     whatsapp: t('whatsapp').en.replace(/\D/g, ''),
     photo: /^(\/|https:\/\/)/.test(t('photo').en) ? t('photo').en : '/farid-errouh.webp',
-    citationSource: t('source_citations'),
+    citationSource: t('source_citations'), share: t('message_partage'),
     links: ['orcid', 'researchgate', 'scopus', 'openalex', 'linkedin'].map((id) => ({ id, url: safeUrl(t(id).en) })).filter((l) => l.url),
   };
   if (!profile.name) throw new Error('Onglet « Profil » : le nom est vide.');
