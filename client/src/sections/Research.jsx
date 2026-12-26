@@ -7,7 +7,8 @@ export default function Research({ axes }) {
   const { t, l, lang } = useLang();
   const [water, setWater] = useState(100);
   const [amended, setAmended] = useState(false);
-  const stress = ((100 - water) / 70) * (amended ? 0.55 : 1);
+  const [microbes, setMicrobes] = useState(false);
+  const stress = ((100 - water) / 70) * (amended ? 0.72 : 1) * (microbes ? 0.72 : 1);
   const state = t.simStates[stress < 0.12 ? 0 : stress < 0.42 ? 1 : stress < 0.75 ? 2 : 3];
   const pct = lang === 'fr' ? `${water} % ETc` : `${water}% ETc`;
   return (
@@ -24,11 +25,15 @@ export default function Research({ axes }) {
           </ul>
           <div className="sim">
             <h3>{t.simTitle}</h3>
-            <Plant droop={stress} amended={amended} label={state} />
+            <Plant droop={stress} amended={amended} microbes={microbes} label={state} />
             <div className="sim-controls">
               <label htmlFor="water"><span>{t.simWater}</span><output htmlFor="water">{pct}</output></label>
               <input id="water" type="range" min="30" max="100" step="5" value={water} aria-valuetext={pct} style={{ '--fill': `${((water - 30) / 70) * 100}%` }} onChange={(e) => setWater(+e.target.value)} />
-              <label className="switch"><input type="checkbox" role="switch" checked={amended} onChange={(e) => setAmended(e.target.checked)} /><i aria-hidden="true" />{t.simAmend}</label>
+              <fieldset>
+                <legend>{t.simAdd}</legend>
+                <label className="switch"><input type="checkbox" role="switch" checked={amended} onChange={(e) => setAmended(e.target.checked)} /><i aria-hidden="true" />{t.simAmend}</label>
+                <label className="switch"><input type="checkbox" role="switch" checked={microbes} onChange={(e) => setMicrobes(e.target.checked)} /><i aria-hidden="true" />{t.simMicrobes}</label>
+              </fieldset>
               <p className="sim-state" aria-live="polite">{state}</p>
             </div>
             <p className="fine">{t.simNote}</p>

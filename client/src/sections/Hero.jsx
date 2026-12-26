@@ -18,6 +18,7 @@ export default function Hero({ profile }) {
         <div className="hero-text">
           <motion.h1 {...rise(0.05)}>{l(profile.title)} {profile.name}</motion.h1>
           <motion.p className="hero-job" {...rise(0.15)}>{l(profile.job)}</motion.p>
+          {l(profile.post) && <motion.p className="hero-post" {...rise(0.2)}>{l(profile.post)}</motion.p>}
           <motion.p className="hero-hook" {...rise(0.25)}>{l(profile.hook)}</motion.p>
           <motion.p className="hero-intro" {...rise(0.35)}>{l(profile.intro)}</motion.p>
           <motion.div className="actions" {...rise(0.45)}>

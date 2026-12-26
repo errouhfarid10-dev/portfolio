@@ -8,12 +8,13 @@ import { reducedMotion } from './hooks.js';
 import Hero from './sections/Hero.jsx';
 import About from './sections/About.jsx';
 import Research from './sections/Research.jsx';
+import Impact from './sections/Impact.jsx';
 import Skills from './sections/Skills.jsx';
 import Publications from './sections/Publications.jsx';
 import Path from './sections/Path.jsx';
 import Contact from './sections/Contact.jsx';
 
-const SECTIONS = ['about', 'research', 'skills', 'publications', 'path', 'contact'];
+const SECTIONS = ['about', 'research', 'impact', 'skills', 'publications', 'path', 'contact'];
 
 function firstLang() {
   const asked = new URLSearchParams(window.location.search).get('lang');
@@ -55,7 +56,7 @@ function Header({ name, lang, setLang, t }) {
   return (
     <header className={`header ${solid || open ? 'is-solid' : ''}`}>
       <a className="brand" href="#top" onClick={() => setOpen(false)}>
-        <img src={asset('/leaf.svg')} alt="" width="28" height="28" /> {name}
+        <img className="mark" src={asset('/logo.webp')} alt="" width="46" height="46" /> {name}
       </a>
       <nav id="nav" className={open ? 'is-open' : ''} aria-label={t.menu}>
         {SECTIONS.map((id) => <a key={id} href={`#${id}`} onClick={() => setOpen(false)}>{t.nav[id]}</a>)}
@@ -142,7 +143,7 @@ export default function App() {
   if (!data) {
     return (
       <div className="splash" role="status">
-        <img src={asset('/leaf.svg')} alt="" width="56" height="56" className={failed ? '' : 'pulse'} />
+        <img src={asset('/logo.webp')} alt="" width="120" height="120" className={failed ? 'mark' : 'mark pulse'} />
         <p>{failed ? t.failed : t.loading}</p>
         {failed && <button className="btn" type="button" onClick={load}>{t.reload}</button>}
       </div>
@@ -158,6 +159,7 @@ export default function App() {
           <Hero profile={data.profile} />
           <About profile={data.profile} numbers={data.numbers} />
           <Research axes={data.axes} />
+          {data.impact.length + data.partners.length > 0 && <Impact stages={data.impact} partners={data.partners} />}
           <Skills skills={data.skills} />
           <Publications items={data.publications} citations={data.citations} tags={data.tags} />
           <Path path={data.path} talks={data.talks} extras={data.extras} />

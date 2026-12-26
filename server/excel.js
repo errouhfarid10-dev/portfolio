@@ -15,7 +15,8 @@ function plain(v) {
 }
 
 const num = (v) => { const n = Number(v); return v !== '' && Number.isFinite(n) ? n : null; };
-const list = (v) => String(v).split(/[,;]/).map((s) => s.trim()).filter(Boolean);
+// La virgule sépare les étiquettes, sauf entre parenthèses : « Biostimulants (PGPR, AMF) ».
+const list = (v) => String(v).split(/[,;](?![^(]*\))/).map((s) => s.trim()).filter(Boolean);
 const both = (r, a, b) => ({ en: String(r[a] || r[b] || ''), fr: String(r[b] || r[a] || '') });
 const safeUrl = (u) => (/^https?:\/\//i.test(u) ? u : '');
 
@@ -31,8 +32,10 @@ export async function parseWorkbook(buffer) {
   try { await wb.xlsx.load(buffer); } catch { throw new Error('Ce fichier n’est pas un classeur Excel .xlsx lisible.'); }
 
   const raw = {};
+  const absent = [];
   for (const s of SHEETS) {
     const ws = wb.getWorksheet(s.name);
+    if (!ws && s.optional) { raw[s.key] = []; absent.push(`L’onglet « ${s.name} » manque : cette partie est masquée sur le site.`); continue; }
     if (!ws) throw new Error(`L’onglet « ${s.name} » manque dans le classeur.`);
     const col = {};
     ws.getRow(2).eachCell((c, i) => { col[String(plain(c.value)).toLowerCase()] = i; });
@@ -44,7 +47,8 @@ export async function parseWorkbook(buffer) {
       if (Object.values(row).some((v) => v !== '')) raw[s.key].push({ ...row, _line: r });
     }
   }
-  return shape(raw);
+  const result = shape(raw);
+  return { ...result, warnings: [...absent, ...result.warnings] };
 }
 
 function shape(raw) {
@@ -54,11 +58,12 @@ function shape(raw) {
   const p = Object.fromEntries(raw.profile.map((r) => [r.cle, both(r, 'en', 'fr')]));
   const t = (k) => p[k] || { en: '', fr: '' };
   const profile = {
-    name: t('nom').en, title: t('titre'), job: t('metier'), hook: t('accroche'), intro: t('intro'),
+    name: t('nom').en, title: t('titre'), job: t('metier'), post: t('poste'), hook: t('accroche'), intro: t('intro'),
     about: t('a_propos'), thesis: t('these'), city: t('ville'), email: t('email').en, phone: t('telephone').en,
+    whatsapp: t('whatsapp').en.replace(/\D/g, ''),
     photo: /^(\/|https:\/\/)/.test(t('photo').en) ? t('photo').en : '/farid-errouh.webp',
     citationSource: t('source_citations'),
-    links: ['orcid', 'researchgate', 'openalex', 'linkedin'].map((id) => ({ id, url: safeUrl(t(id).en) })).filter((l) => l.url),
+    links: ['orcid', 'researchgate', 'scopus', 'openalex', 'linkedin'].map((id) => ({ id, url: safeUrl(t(id).en) })).filter((l) => l.url),
   };
   if (!profile.name) throw new Error('Onglet « Profil » : le nom est vide.');
 
@@ -81,9 +86,11 @@ function shape(raw) {
   const talks = raw.talks.filter((r) => r.titre).map((r) => ({ year: num(r.annee), title: String(r.titre), authors: String(r.auteurs), event: String(r.congres), place: String(r.lieu) }));
 
   const path = raw.path
-    .map((r) => ({ r, start: monthIndex(r.debut), end: monthIndex(r.fin) }))
+    .map((r) => ({ r, start: monthIndex(r.debut), ongoing: r.fin === '' }))
+    // Une date de fin vide veut dire « en cours ».
+    .map((e) => ({ ...e, end: e.ongoing ? e.start : monthIndex(e.r.fin) }))
     .filter(({ r, start, end }) => need('Parcours', r, start !== null && end !== null && end >= start, 'dates à écrire AAAA-MM, avec le début avant la fin'))
-    .map(({ r, start, end }) => ({ id: `e${r._line}`, kind: r.genre === 'etudes' ? 'study' : 'field', start, end, title: both(r, 'titre_en', 'titre_fr'), place: both(r, 'lieu_en', 'lieu_fr'), text: both(r, 'texte_en', 'texte_fr') }))
+    .map(({ r, start, end, ongoing }) => ({ id: `e${r._line}`, kind: { etudes: 'study', poste: 'work' }[r.genre] ?? 'field', start, end, ongoing, title: both(r, 'titre_en', 'titre_fr'), place: both(r, 'lieu_en', 'lieu_fr'), text: both(r, 'texte_en', 'texte_fr') }))
     .sort((a, b) => a.start - b.start);
 
   const auto = {
@@ -102,6 +109,8 @@ function shape(raw) {
     content: {
       profile, numbers, tags, publications, citations, talks, path,
       axes: raw.axes.map((r) => ({ title: both(r, 'titre_en', 'titre_fr'), text: both(r, 'texte_en', 'texte_fr') })),
+      impact: raw.impact.map((r) => ({ title: both(r, 'titre_en', 'titre_fr'), text: both(r, 'texte_en', 'texte_fr') })),
+      partners: raw.partners.filter((r) => r.nom).map((r) => ({ name: String(r.nom), logo: /^(\/|https:\/\/)/.test(r.logo) ? r.logo : '', url: safeUrl(r.lien), dark: r.fond === 'sombre' })),
       skills: raw.skills.map((r) => ({ zone: r.zone, name: both(r, 'en', 'fr') })),
       extras: raw.extras.map((r) => ({ title: both(r, 'titre_en', 'titre_fr'), text: both(r, 'texte_en', 'texte_fr') })),
     },

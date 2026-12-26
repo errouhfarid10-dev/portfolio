@@ -8,13 +8,14 @@ const mix = (a, b, k) => `rgb(${a.map((v, i) => Math.round(v + (b[i] - v) * k)).
 function buildRoots() {
   let seed = 7;
   const rnd = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
-  const roots = []; const hairs = [];
+  const roots = []; const hairs = []; const tips = [];
   const branch = (x, y, angle, len, width, depth) => {
     const x2 = x + Math.cos(angle) * len;
     const y2 = Math.min(548, y + Math.sin(angle) * len);
     const bend = (rnd() - 0.5) * 16;
     roots.push({ d: `M${x} ${y}Q${(x + x2) / 2 + bend} ${(y + y2) / 2} ${x2} ${y2}`, w: width });
     if (depth === 0) {
+      tips.push([x2 + (rnd() - 0.5) * 22, y2 + (rnd() - 0.5) * 16, rnd() * 180]);
       for (let i = 0; i < 3; i++) {
         const a = angle + (rnd() - 0.5) * 2;
         hairs.push(`M${x2} ${y2}q${Math.cos(a) * 14} ${Math.sin(a) * 9} ${Math.cos(a) * 26 + (rnd() - 0.5) * 12} ${Math.sin(a) * 20}`);
@@ -25,16 +26,16 @@ function buildRoots() {
     for (let i = 0; i < kids; i++) branch(x2, y2, angle + (i - (kids - 1) / 2) * 0.72 + (rnd() - 0.5) * 0.35, len * 0.74, width * 0.62, depth - 1);
   };
   [0.55, 1.57, 2.6].forEach((a) => branch(200, SOIL, a, 48, 5, 3));
-  return { roots, hairs };
+  return { roots, hairs, tips };
 }
 
-/** Plante vivante. droop : 0 = bien arrosée, 1 = flétrie. amended : compost, laitier et hyphes visibles. */
-export default function Plant({ droop = 0, amended = true, zone, label, children }) {
+/** Plante vivante. droop : 0 = bien arrosée, 1 = flétrie. amended : compost et laitier visibles. microbes : hyphes (AMF) et bactéries (PGPR). */
+export default function Plant({ droop = 0, amended = true, microbes = amended, zone, label, children }) {
   const spring = useSpring(droop, { stiffness: 60, damping: 13 });
   const [d, setD] = useState(droop);
   useEffect(() => { spring.set(droop); }, [droop, spring]);
   useEffect(() => spring.on('change', setD), [spring]);
-  const { roots, hairs } = useMemo(buildRoots, []);
+  const { roots, hairs, tips } = useMemo(buildRoots, []);
 
   const tip = { x: 200 + d * 74, y: 78 + d * 62 };
   const ctrl = { x: 200 - d * 26, y: 210 };
@@ -59,7 +60,10 @@ export default function Plant({ droop = 0, amended = true, zone, label, children
       </g>
       <g fill="none" strokeLinecap="round" style={dim('racine')}>
         {roots.map((r, i) => <path key={i} d={r.d} stroke="#dbe8c8" strokeWidth={r.w} />)}
-        <g style={{ opacity: amended ? 1 : 0, transition: 'opacity .6s' }}>{hairs.map((h, i) => <path key={i} d={h} stroke="#b5de6a" strokeWidth="1.2" />)}</g>
+        <g style={{ opacity: microbes ? 1 : 0, transition: 'opacity .6s' }}>
+          {hairs.map((h, i) => <path key={i} d={h} stroke="#b5de6a" strokeWidth="1.2" />)}
+          {tips.map(([x, y, a], i) => <rect key={i} x={x - 3.5} y={y - 1.7} width="7" height="3.4" rx="1.7" transform={`rotate(${a} ${x} ${y})`} fill="#f3cf62" />)}
+        </g>
       </g>
       <path style={dim('tige')} d={`M200 ${SOIL + 2}Q${ctrl.x} ${ctrl.y} ${tip.x} ${tip.y}`} fill="none" stroke={mix([58, 138, 76], [142, 143, 72], dry)} strokeWidth="8" strokeLinecap="round" />
       <g style={dim('feuille')}>

@@ -30,7 +30,7 @@ test('ligne ajoutée, lien, date Excel et DOI complet sont acceptés', async () 
   });
   assert.equal(content.publications[0].title, 'Nouvelle étude');
   assert.equal(content.publications[0].url, 'https://doi.org/10.1/abc');
-  assert.equal(content.path.at(-1).end, 2026 * 12 + 6);
+  assert.equal(content.path.find((e) => e.start === 2026 * 12 + 2).end, 2026 * 12 + 6);
 });
 
 test('français vide : repli sur l’anglais ; ligne incomplète : avertissement', async () => {
@@ -45,6 +45,16 @@ test('français vide : repli sur l’anglais ; ligne incomplète : avertissement
 test('onglet manquant ou mauvais fichier : erreur claire', async () => {
   await assert.rejects(edit((wb) => wb.removeWorksheet('Profil')), /Profil/);
   await assert.rejects(parseWorkbook(Buffer.from('non')), /lisible/);
+});
+
+test('onglet facultatif absent, poste en cours et étiquette à virgule', async () => {
+  const { content, warnings } = await edit((wb) => wb.removeWorksheet('Partenaires'));
+  assert.deepEqual(content.partners, []);
+  assert.match(warnings[0], /Partenaires/);
+  const post = content.path.at(-1);
+  assert.deepEqual([post.kind, post.ongoing, post.start], ['work', true, 2026 * 12 + 11]);
+  assert.ok(content.publications[1].themes.includes('Biostimulants (PGPR, AMF)'));
+  assert.equal(content.profile.whatsapp, '212635681676');
 });
 
 test('un mois impossible est refusé', () => {

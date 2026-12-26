@@ -13,7 +13,7 @@ guide.getColumn(1).width = 110;
 [
   ['Le portfolio de Farid Errouh se remplit ici', 18],
   ['1.  Ouvrez l’onglet à modifier et changez les cases blanches.', 12],
-  ['2.  Enregistrez (Ctrl + S). Le site se met à jour tout seul, en quelques secondes.', 12],
+  ['2.  Enregistrez (Ctrl + S), puis envoyez le fichier depuis la page /admin du site en ligne.', 12],
   ['3.  Pour ajouter une publication ou une expérience, écrivez sur la première ligne vide.', 12],
   ['4.  Pour enlever un élément, supprimez sa ligne entière.', 12],
   ['', 12],
