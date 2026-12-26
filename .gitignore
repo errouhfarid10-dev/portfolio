@@ -1,0 +1,7 @@
+node_modules/
+.tools/
+.env
+client/dist/
+data/sauvegardes/
+a-envoyer-sur-github/
+~$*.xlsx
