@@ -125,7 +125,16 @@ export default function App() {
   // Une adresse du type /#publications s'ouvre au bon endroit une fois le contenu chargé.
   const ready = Boolean(data);
   useEffect(() => {
-    if (ready && location.hash.length > 1) document.getElementById(location.hash.slice(1))?.scrollIntoView();
+    const target = ready && location.hash.length > 1 && document.getElementById(location.hash.slice(1));
+    if (!target) return undefined;
+    // La page s'allonge encore un peu (polices, graphes) : on suit la section jusqu'au premier geste du visiteur.
+    const follow = new ResizeObserver(() => target.scrollIntoView());
+    follow.observe(document.body);
+    const stop = () => follow.disconnect();
+    const gestures = ['wheel', 'touchstart', 'pointerdown', 'keydown'];
+    gestures.forEach((g) => addEventListener(g, stop, { once: true, passive: true }));
+    const end = setTimeout(stop, 3000);
+    return () => { stop(); clearTimeout(end); gestures.forEach((g) => removeEventListener(g, stop)); };
   }, [ready]);
 
   const ctx = useMemo(() => ({ lang, t, l: (x) => (lang === 'fr' ? typo(x?.fr ?? '') : x?.en ?? '') }), [lang, t]);
