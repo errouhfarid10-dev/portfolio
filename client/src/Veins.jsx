@@ -18,7 +18,8 @@ export default function Veins({ sourceRef }) {
     const still = reducedMotion();
     let nodes = []; let grid = new Map(); let auxin = []; let frame = 0; let visible = true; let w = 0; let h = 0;
 
-    const key = (x, y) => `${Math.floor(x / REACH)},${Math.floor(y / REACH)}`;
+    const cellKey = (cx, cy) => (cx + 500) * 4096 + cy + 500;
+    const key = (x, y) => cellKey(Math.floor(x / REACH), Math.floor(y / REACH));
     const add = (x, y, depth, live) => {
       const n = { x, y, depth, live, dx: 0, dy: 0, pull: 0 };
       nodes.push(n);
@@ -30,7 +31,7 @@ export default function Veins({ sourceRef }) {
       let best = null; let bd = REACH * REACH;
       const cx = Math.floor(a.x / REACH); const cy = Math.floor(a.y / REACH);
       for (let i = -1; i <= 1; i++) for (let j = -1; j <= 1; j++) {
-        const cell = grid.get(`${cx + i},${cy + j}`);
+        const cell = grid.get(cellKey(cx + i, cy + j));
         if (cell) for (const n of cell) {
           const d = (n.x - a.x) ** 2 + (n.y - a.y) ** 2;
           if (d < bd) { bd = d; best = n; }
@@ -79,7 +80,7 @@ export default function Veins({ sourceRef }) {
       const box = host.getBoundingClientRect();
       if (Math.round(box.width) === w && Math.abs(box.height - h) < 90) return; // la barre d'adresse mobile change la hauteur
       w = Math.round(box.width); h = box.height;
-      const dpr = Math.min(devicePixelRatio || 1, 2);
+      const dpr = Math.min(devicePixelRatio || 1, 1.5);
       canvas.width = w * dpr; canvas.height = h * dpr;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.lineCap = 'round';

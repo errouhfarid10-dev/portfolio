@@ -30,7 +30,6 @@ export default function Hero({ profile }) {
           <motion.div ref={leaf} className="portrait" initial={{ scale: 0.7, rotate: -14, opacity: 0 }} animate={{ scale: 1, rotate: 0, opacity: 1 }} transition={{ type: 'spring', stiffness: 60, damping: 13, delay: 0.1 }}>
             <img src={asset(profile.photo)} alt={`${t.portrait} ${profile.name}`} width="600" height="600" />
           </motion.div>
-          <p className="hero-hint">{t.heroHint}</p>
         </motion.div>
       </div>
     </section>

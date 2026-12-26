@@ -3,13 +3,13 @@ import { createContext, useContext } from 'react';
 const en = {
   skip: 'Skip to content', menu: 'Menu', close: 'Close',
   nav: { about: 'About', research: 'Research', impact: 'Impact', skills: 'Skills', publications: 'Publications', path: 'Path', contact: 'Contact' },
-  heroCta: 'See the publications', heroContact: 'Write to me', portrait: 'Portrait of', heroHint: 'Move the pointer: the veins grow toward it.',
+  heroCta: 'See the publications', heroContact: 'Write to me', portrait: 'Portrait of',
   thesis: 'Doctoral thesis', source: 'Citation figures:',
   researchTitle: 'Feeding the soil so the plant can hold on',
   simTitle: 'Turn the water down', simWater: 'Irrigation', simAdd: 'Add to the soil', simAmend: 'Slag and compost', simMicrobes: 'PGPR and AMF',
   simStates: ['Full irrigation. Leaves stay turgid and stomata stay open.', 'Mild deficit. Stomata begin to close to save water.', 'Moderate deficit. Leaves lose turgor and photosynthesis slows.', 'Severe deficit. The plant wilts and growth stops.'],
   simNote: 'Illustration, not measured data. ETc is the water a well-watered crop would use; the field trials compare 100% and 30%. PGPR: growth-promoting bacteria. AMF: mycorrhizal fungi.',
-  impactTitle: 'From research to the farmer’s field', partnersTitle: 'Universities and partners',
+  impactTitle: 'From research to the farmer’s field', impactLead: 'I bring university research, company R&D and farmers closer together.', partnersTitle: 'Universities and partners',
   skillsTitle: 'What I measure, from canopy to root', skillsHint: 'Pick a part of the plant.',
   zones: {
     ciel: ['Above the crop', 'Drones and flux towers see the whole field at once.'],
@@ -36,13 +36,13 @@ const en = {
 const fr = {
   skip: 'Aller au contenu', menu: 'Menu', close: 'Fermer',
   nav: { about: 'À propos', research: 'Recherche', impact: 'Impact', skills: 'Compétences', publications: 'Publications', path: 'Parcours', contact: 'Contact' },
-  heroCta: 'Voir les publications', heroContact: 'M’écrire', portrait: 'Portrait de', heroHint: 'Bougez le pointeur : les nervures poussent vers lui.',
+  heroCta: 'Voir les publications', heroContact: 'M’écrire', portrait: 'Portrait de',
   thesis: 'Thèse de doctorat', source: 'Chiffres de citations :',
   researchTitle: 'Nourrir le sol pour que la plante tienne',
   simTitle: 'Baissez l’arrosage', simWater: 'Irrigation', simAdd: 'Ajoutez au sol', simAmend: 'Laitier et compost', simMicrobes: 'PGPR et AMF',
   simStates: ['Irrigation complète. Les feuilles restent turgescentes, les stomates ouverts.', 'Déficit léger. Les stomates commencent à se fermer pour garder l’eau.', 'Déficit modéré. Les feuilles perdent leur turgescence, la photosynthèse ralentit.', 'Déficit sévère. La plante flétrit et la croissance s’arrête.'],
   simNote: 'Illustration, pas des données mesurées. L’ETc est l’eau qu’utiliserait une culture bien arrosée ; les essais au champ comparent 100 % et 30 %. PGPR : bactéries bénéfiques. AMF : champignons mycorhiziens.',
-  impactTitle: 'De la recherche au champ de l’agriculteur', partnersTitle: 'Universités et partenaires',
+  impactTitle: 'De la recherche au champ de l’agriculteur', impactLead: 'Je rapproche la recherche universitaire, la R&D des entreprises et les agriculteurs.', partnersTitle: 'Universités et partenaires',
   skillsTitle: 'Ce que je mesure, de la canopée à la racine', skillsHint: 'Choisissez une partie de la plante.',
   zones: {
     ciel: ['Au-dessus de la culture', 'Drones et tours à flux voient toute la parcelle d’un coup.'],

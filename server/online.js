@@ -48,10 +48,17 @@ async function main() {
     // Les réseaux sociaux demandent une adresse complète pour l'image d'aperçu.
     plugins: [{ name: 'share-image', transformIndexHtml: { order: 'post', handler: (html) => html.replace(/(og:image" content=")[^"]*/, `$1${site}farid-errouh.jpg`) } }],
   });
+  // Contenu et photo connus dès la première réponse : la page s'affiche plus vite.
+  const photo = parsed.content.profile.photo;
+  const preload = `<link rel="preload" as="image" fetchpriority="high" href="${photo.startsWith('/') ? base + photo.slice(1) : photo}" />`.replace(/&/g, '&amp;');
+  const data = `<script type="application/json" id="content">${JSON.stringify(parsed.content).replace(/</g, '\\u003c')}</script>`;
+  const file = path.join(out, 'index.html');
+  const html = await fs.readFile(file, 'utf8');
+  await fs.writeFile(file, html.replace('</head>', () => `  ${preload}\n  </head>`).replace('<div id="root">', () => `${data}\n    <div id="root">`));
   await fs.writeFile(path.join(out, 'content.json'), JSON.stringify({ ...parsed, updatedAt: new Date().toISOString() }));
   await fs.writeFile(path.join(out, 'portfolio.xlsx'), buffer);
   await fs.mkdir(path.join(out, 'admin'), { recursive: true });
-  await fs.copyFile(path.join(out, 'index.html'), path.join(out, 'admin', 'index.html'));
+  await fs.writeFile(path.join(out, 'admin', 'index.html'), html);
 
   // Sur GitHub seulement : ranger l'Excel choisi sous son nom habituel.
   if (process.env.GITHUB_ACTIONS && chosen) {

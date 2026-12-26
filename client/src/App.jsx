@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import { flushSync } from 'react-dom';
 import { MotionConfig, motion, useScroll, useSpring, useTransform } from 'motion/react';
 import Lenis from 'lenis';
-import { asset, CONTENT_URL, REPO } from './site.js';
+import { asset, CONTENT_URL, EMBEDDED, REPO } from './site.js';
 import { LangContext, dict, typo } from './i18n.js';
 import { reducedMotion } from './hooks.js';
 import Hero from './sections/Hero.jsx';
@@ -56,7 +56,7 @@ function Header({ name, lang, setLang, t }) {
   return (
     <header className={`header ${solid || open ? 'is-solid' : ''}`}>
       <a className="brand" href="#top" onClick={() => setOpen(false)}>
-        <img className="mark" src={asset('/logo.webp')} alt="" width="46" height="46" /> {name}
+        <img className="mark" src={asset('/logo-small.webp')} alt="" width="50" height="50" /> {name}
       </a>
       <nav id="nav" className={open ? 'is-open' : ''} aria-label={t.menu}>
         {SECTIONS.map((id) => <a key={id} href={`#${id}`} onClick={() => setOpen(false)}>{t.nav[id]}</a>)}
@@ -93,7 +93,7 @@ function Stem() {
 }
 
 export default function App() {
-  const [data, setData] = useState(null);
+  const [data, setData] = useState(EMBEDDED);
   const [failed, setFailed] = useState(false);
   const [lang, setLang] = useState(firstLang);
   const t = dict[lang];
@@ -104,7 +104,7 @@ export default function App() {
     .catch(() => setFailed(true)), []);
 
   useEffect(() => {
-    load();
+    if (!EMBEDDED) load();
     if (REPO) return undefined;
     const live = new EventSource('/api/live');
     live.onmessage = load;

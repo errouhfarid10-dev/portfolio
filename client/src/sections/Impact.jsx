@@ -29,6 +29,7 @@ export default function Impact({ stages, partners }) {
       <div className="wrap">
         {stages.length > 0 && <>
           <h2>{t.impactTitle}</h2>
+          <p className="lead">{t.impactLead}</p>
           <div className="stages" ref={ref}>
             <motion.i aria-hidden="true" style={{ '--grow': grow }} />
             <ol style={{ '--n': stages.length }}>{stages.map((s, i) => <Stage key={i} stage={s} at={i / stages.length} grow={grow} />)}</ol>
