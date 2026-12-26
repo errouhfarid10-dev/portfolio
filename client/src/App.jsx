@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import { flushSync } from 'react-dom';
 import { MotionConfig, motion, useScroll, useSpring, useTransform } from 'motion/react';
 import Lenis from 'lenis';
+import { asset, CONTENT_URL, REPO } from './site.js';
 import { LangContext, dict, typo } from './i18n.js';
 import { reducedMotion } from './hooks.js';
 import Hero from './sections/Hero.jsx';
@@ -54,7 +55,7 @@ function Header({ name, lang, setLang, t }) {
   return (
     <header className={`header ${solid || open ? 'is-solid' : ''}`}>
       <a className="brand" href="#top" onClick={() => setOpen(false)}>
-        <img src="/leaf.svg" alt="" width="28" height="28" /> {name}
+        <img src={asset('/leaf.svg')} alt="" width="28" height="28" /> {name}
       </a>
       <nav id="nav" className={open ? 'is-open' : ''} aria-label={t.menu}>
         {SECTIONS.map((id) => <a key={id} href={`#${id}`} onClick={() => setOpen(false)}>{t.nav[id]}</a>)}
@@ -96,13 +97,14 @@ export default function App() {
   const [lang, setLang] = useState(firstLang);
   const t = dict[lang];
 
-  const load = useCallback(() => fetch('/api/content')
+  const load = useCallback(() => fetch(CONTENT_URL, { cache: 'no-cache' })
     .then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
     .then(({ content }) => { setData(content); setFailed(false); })
     .catch(() => setFailed(true)), []);
 
   useEffect(() => {
     load();
+    if (REPO) return undefined;
     const live = new EventSource('/api/live');
     live.onmessage = load;
     return () => live.close();
@@ -131,7 +133,7 @@ export default function App() {
   if (!data) {
     return (
       <div className="splash" role="status">
-        <img src="/leaf.svg" alt="" width="56" height="56" className={failed ? '' : 'pulse'} />
+        <img src={asset('/leaf.svg')} alt="" width="56" height="56" className={failed ? '' : 'pulse'} />
         <p>{failed ? t.failed : t.loading}</p>
         {failed && <button className="btn" type="button" onClick={load}>{t.reload}</button>}
       </div>

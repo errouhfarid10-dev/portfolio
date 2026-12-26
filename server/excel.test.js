@@ -3,7 +3,6 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import ExcelJS from 'exceljs';
 import { monthIndex, parseWorkbook } from './excel.js';
-import { shouldRestore } from './store.js';
 import { ORIGINAL } from './paths.js';
 
 const edit = async (fn) => {
@@ -48,10 +47,7 @@ test('onglet manquant ou mauvais fichier : erreur claire', async () => {
   await assert.rejects(parseWorkbook(Buffer.from('non')), /lisible/);
 });
 
-test('dates et reprise MongoDB', () => {
+test('un mois impossible est refusé', () => {
   assert.equal(monthIndex('2025-13'), null);
-  assert.equal(shouldRestore('A', { baseHash: 'A', hash: 'B' }), true);
-  assert.equal(shouldRestore('B', { baseHash: 'A', hash: 'B' }), false);
-  assert.equal(shouldRestore('C', { baseHash: 'A', hash: 'B' }), false);
-  assert.equal(shouldRestore('A', null), false);
+  assert.equal(monthIndex('2025-12'), 2025 * 12 + 11);
 });

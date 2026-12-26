@@ -2,6 +2,7 @@ import { useRef } from 'react';
 import { motion, useScroll, useTransform } from 'motion/react';
 import Veins from '../Veins.jsx';
 import { useLang } from '../i18n.js';
+import { asset } from '../site.js';
 
 export default function Hero({ profile }) {
   const { t, l } = useLang();
@@ -26,7 +27,7 @@ export default function Hero({ profile }) {
         </div>
         <motion.div className="portrait-wrap" style={{ y }}>
           <motion.div ref={leaf} className="portrait" initial={{ scale: 0.7, rotate: -14, opacity: 0 }} animate={{ scale: 1, rotate: 0, opacity: 1 }} transition={{ type: 'spring', stiffness: 60, damping: 13, delay: 0.1 }}>
-            <img src={profile.photo} alt={`${t.portrait} ${profile.name}`} width="600" height="600" />
+            <img src={asset(profile.photo)} alt={`${t.portrait} ${profile.name}`} width="600" height="600" />
           </motion.div>
           <p className="hero-hint">{t.heroHint}</p>
         </motion.div>

@@ -1,0 +1,51 @@
+name: Mettre le site à jour
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  workflow_call:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  site:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+          fetch-depth: 0 # les dates servent à trouver le dernier Excel envoyé
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .node-version
+          cache: npm
+      - run: npm ci
+      - name: Lire l'Excel et fabriquer le site
+        run: npm run online
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: client/dist-online
+      - id: deploy
+        uses: actions/deploy-pages@v5
+      - name: Ranger l'Excel sous son nom habituel
+        continue-on-error: true
+        run: |
+          git add -u
+          git add data/portfolio.xlsx
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Excel range dans data/portfolio.xlsx"
+          git push origin HEAD:main
