@@ -110,7 +110,7 @@ function shape(raw) {
       profile, numbers, tags, publications, citations, talks, path,
       axes: raw.axes.map((r) => ({ title: both(r, 'titre_en', 'titre_fr'), text: both(r, 'texte_en', 'texte_fr') })),
       impact: raw.impact.map((r) => ({ title: both(r, 'titre_en', 'titre_fr'), text: both(r, 'texte_en', 'texte_fr') })),
-      partners: raw.partners.filter((r) => r.nom).map((r) => ({ name: String(r.nom), logo: /^(\/|https:\/\/)/.test(r.logo) ? r.logo : '', url: safeUrl(r.lien), dark: r.fond === 'sombre' })),
+      partners: raw.partners.filter((r) => r.nom_en || r.nom_fr).map((r) => ({ name: both(r, 'nom_en', 'nom_fr'), logo: /^(\/|https:\/\/)/.test(r.logo) ? r.logo : '', url: safeUrl(r.lien), dark: r.fond === 'sombre' })),
       skills: raw.skills.map((r) => ({ zone: r.zone, name: both(r, 'en', 'fr') })),
       extras: raw.extras.map((r) => ({ title: both(r, 'titre_en', 'titre_fr'), text: both(r, 'texte_en', 'texte_fr') })),
     },

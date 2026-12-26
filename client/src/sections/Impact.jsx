@@ -20,7 +20,7 @@ function Stage({ stage, at, grow }) {
 
 // Une tige pousse d'une étape à l'autre, du laboratoire jusqu'à l'agriculteur.
 export default function Impact({ stages, partners }) {
-  const { t } = useLang();
+  const { t, l } = useLang();
   const ref = useRef(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start 0.8', 'end 0.6'] });
   const grow = useSpring(scrollYProgress, { stiffness: 80, damping: 24 });
@@ -40,8 +40,8 @@ export default function Impact({ stages, partners }) {
             {partners.map((p, i) => {
               const face = p.logo ? <img src={asset(p.logo)} alt="" loading="lazy" /> : null;
               return (
-                <motion.li key={p.name} className={p.dark ? 'dark' : ''} initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.3 }} transition={{ duration: 0.5, delay: i * 0.07 }}>
-                  {p.url ? <a href={p.url} target="_blank" rel="noreferrer"><i>{face}</i>{p.name}</a> : <div><i>{face}</i>{p.name}</div>}
+                <motion.li key={i} className={p.dark ? 'dark' : ''} initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.3 }} transition={{ duration: 0.5, delay: i * 0.07 }}>
+                  {p.url ? <a href={p.url} target="_blank" rel="noreferrer"><i>{face}</i>{l(p.name)}</a> : <div><i>{face}</i>{l(p.name)}</div>}
                 </motion.li>
               );
             })}

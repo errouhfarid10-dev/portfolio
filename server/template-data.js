@@ -65,15 +65,15 @@ export const SHEETS = [
   {
     name: 'Partenaires', key: 'partners', optional: true,
     help: 'Universités et partenaires. Logo : nom du fichier image déposé dans client/public. Fond « sombre » pour un logo blanc. Sans logo, le nom s’affiche.',
-    columns: [['nom', 44], ['logo', 34], ['lien', 40], ['fond', 12]],
+    columns: [['nom_en', 44], ['nom_fr', 44], ['logo', 34], ['lien', 40], ['fond', 12]],
     lists: { fond: ['clair', 'sombre'] },
     rows: [
-      ['Cadi Ayyad University', '/partners/uca.webp', 'https://www.uca.ma/', 'clair'],
-      ['Mohammed VI Polytechnic University (UM6P)', '/partners/um6p.svg', 'https://um6p.ma/', 'clair'],
-      ['PRIMA', '/partners/prima.webp', 'https://prima-med.org/', 'clair'],
-      ['Concamine, Fertiscoria', '/partners/fertiscoria.png', 'https://fertiscoria.ma/', 'sombre'],
-      ['National Institute of Agricultural Research (INRA Morocco)', '/partners/inra.png', 'https://www.inra.org.ma/', 'clair'],
-      ['University of Sonora', '/partners/unison.png', 'https://www.unison.mx/', 'clair'],
+      ['Cadi Ayyad University', 'Université Cadi Ayyad', '/partners/uca.webp', 'https://www.uca.ma/', 'clair'],
+      ['Mohammed VI Polytechnic University (UM6P)', 'Université Mohammed VI Polytechnique (UM6P)', '/partners/um6p.svg', 'https://um6p.ma/', 'clair'],
+      ['PRIMA', 'PRIMA', '/partners/prima.webp', 'https://prima-med.org/', 'clair'],
+      ['Concamine, Fertiscoria', 'Concamine, Fertiscoria', '/partners/fertiscoria.png', 'https://fertiscoria.ma/', 'sombre'],
+      ['National Institute of Agricultural Research (INRA Morocco)', 'Institut National de la Recherche Agronomique (INRA Maroc)', '/partners/inra.png', 'https://www.inra.org.ma/', 'clair'],
+      ['University of Sonora', 'Université de Sonora', '/partners/unison.png', 'https://www.unison.mx/', 'clair'],
     ],
   },
   {
