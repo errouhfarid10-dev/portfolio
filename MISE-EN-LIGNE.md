@@ -24,9 +24,8 @@ Ne mettez jamais les mots de passe dans un fichier du projet : ils se saisissent
 
 1. Créez un compte sur https://render.com avec le compte GitHub.
 2. **New > Blueprint**, puis choisissez le dépôt.
-3. Render demande deux valeurs :
-   - `ADMIN_PASSWORD` : un mot de passe long, pour la page `/admin` ;
-   - `MONGODB_URI` : l'adresse copiée à l'étape 1.
+3. Render demande `MONGODB_URI` : collez l'adresse copiée à l'étape 1.
+   Le mot de passe de la page `/admin` est créé par Render : lisez-le dans **Environment**, ligne `ADMIN_PASSWORD`.
 4. Lancez. Quand le service est « Live », son adresse `https://....onrender.com` est affichée.
 
 ## 4. Vérifier
