@@ -13,6 +13,8 @@ Ne mettez jamais les mots de passe dans un fichier du projet : ils se saisissent
 
 ## 2. GitHub : le code
 
+> Déjà fait : https://github.com/errouhfarid10-dev/portfolio. Passez à l'étape 3. Les lignes ci-dessous servent seulement à envoyer les fichiers à la main.
+
 1. Double-cliquez sur `PREPARER-ENVOI.bat`. Le dossier `a-envoyer-sur-github` est créé.
 2. Sur https://github.com, créez un dépôt **Private** nommé `portfolio-farid-errouh`, sans rien ajouter dedans.
 3. Cliquez sur **uploading an existing file**, puis glissez **tout le contenu** du dossier `a-envoyer-sur-github` (pas le dossier lui-même). Validez avec **Commit changes**.
